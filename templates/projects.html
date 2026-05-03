@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<nav class="app-nav py-2">
+  <div class="page-wrap d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-2">
+      <div class="logo-mark">B</div>
+      <strong>BuildSpace</strong>
+    </div>
+    <div class="d-none d-md-flex gap-3">
+      <a class="nav-link" href="/dashboard">Feed</a>
+      <a class="nav-link" href="/profile">Profile</a>
+      <a class="nav-link" href="/projects">Projects</a>
+      <a class="nav-link" href="/events">Events</a>
+      <a class="nav-link" href="/communities">Communities</a>
+    </div>
+    <a class="btn btn-sm btn-outline-light" href="/logout">Logout</a>
+  </div>
+</nav>
+
+<main class="page-wrap py-4">
+
+  <h1 class="h3 mb-4">🚀 Project Showcase</h1>
+
+  <!-- Add Project Form -->
+  <section class="surface-card p-4 mb-4 fade-in">
+    <h2 class="h5 mb-3">Add a Project</h2>
+    <form method="POST" action="/add_project">
+      <div class="row g-3 mb-3">
+        <div class="col-sm-6">
+          <label class="form-label">Project Title</label>
+          <input name="title" class="form-control" placeholder="My Awesome App" required />
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label">Tech Stack</label>
+          <input name="tech" class="form-control" placeholder="Flask, React, PostgreSQL" required />
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control" rows="2"
+          placeholder="What does your project do?" required></textarea>
+      </div>
+      <div class="mb-4">
+        <label class="form-label">GitHub Link <span class="text-muted fw-normal">(optional)</span></label>
+        <input name="github" class="form-control" placeholder="https://github.com/you/repo" />
+      </div>
+      <button class="btn btn-accent px-4">Add Project</button>
+    </form>
+  </section>
+
+  <!-- Projects Grid -->
+  {% if not projects %}
+  <div class="surface-card p-5 text-center text-muted fade-in">
+    <div style="font-size:2.5rem;margin-bottom:.8rem;">🔧</div>
+    <p class="mb-0">No projects yet. Add your first one above!</p>
+  </div>
+  {% endif %}
+
+  <div class="row g-3">
+    {% for project in projects %}
+    <div class="col-md-6 col-xl-4">
+      <article class="surface-card project-card p-4 h-100 fade-in d-flex flex-column">
+        <h2 class="h5 mb-2">{{ project.title }}</h2>
+        <p class="text-muted flex-grow-1 mb-3">{{ project.description }}</p>
+        <div class="mb-3">
+          {% for tech in project.tech.split(',') %}
+            <span class="tag">{{ tech.strip() }}</span>
+          {% endfor %}
+        </div>
+        {% if project.github %}
+          <a href="{{ project.github }}" target="_blank" rel="noopener"
+            class="btn btn-accent btn-sm mt-auto">View on GitHub →</a>
+        {% endif %}
+      </article>
+    </div>
+    {% endfor %}
+  </div>
+
+</main>
+{% endblock %}
